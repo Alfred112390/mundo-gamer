@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${game.title} · MUNDO GAMER|"></title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navigation :: navigation('detail')}"></header>
+<main class="shell page">
+    <a class="back-link" th:href="@{/juegos}"><span aria-hidden="true">←</span> Volver al catálogo</a>
+    <article class="panel detail">
+        <h1 th:text="${game.title}"></h1>
+        <p th:text="${game.description}"></p>
+    </article>
+</main>
+</body>
+</html>

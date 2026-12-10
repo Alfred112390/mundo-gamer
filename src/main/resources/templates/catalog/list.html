@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Catálogo | MUNDO GAMER</title>
+    <link rel="stylesheet" th:href="@{/css/catalog.css}">
+</head>
+<body>
+<header th:replace="~{fragments/navigation :: navigation('catalog')}"></header>
+<main class="shell page">
+    <h1>Catálogo de videojuegos</h1>
+    <p class="panel empty-state" th:if="${games.isEmpty()}">Aún no hay juegos en el catálogo.</p>
+    <ul class="game-grid" th:unless="${games.isEmpty()}">
+        <li th:each="game : ${games}">
+            <a class="panel game-card" th:href="@{/juegos/{slug}(slug=${game.slug})}">
+                <h2 th:text="${game.title}"></h2>
+                <p th:text="${game.description}"></p>
+                <span class="card-arrow" aria-hidden="true">→</span>
+            </a>
+        </li>
+    </ul>
+</main>
+</body>
+</html>
