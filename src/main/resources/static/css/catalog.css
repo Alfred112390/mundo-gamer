@@ -94,3 +94,112 @@ p { color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
 }
 .card-arrow { align-self: end; margin-top: auto; color: var(--accent); font-size: 1.5rem; }
 .empty-state { margin-top: 1.75rem; }
+
+.fusion {
+    max-width: 43rem;
+    margin-inline: auto;
+    background: radial-gradient(ellipse at top right, #304134, transparent 65%), var(--surface);
+}
+
+.fusion-title span {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+    letter-spacing: 0.24em;
+}
+
+.fusion-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.fusion-score {
+    display: grid;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+.fusion-score strong {
+    color: var(--accent);
+    font-size: 1.65rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.fusion button {
+    min-height: 44px;
+    border: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.fusion button[hidden] { display: none; }
+
+.fusion button:focus-visible, .fusion-board:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+.fusion-board {
+    --gap: clamp(4px, 1.5vw, 10px);
+    display: grid;
+    gap: var(--gap);
+    padding: var(--gap);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    background: #10121a;
+    touch-action: none;
+    user-select: none;
+}
+
+.fusion-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.fusion-cell {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    border-radius: 0.5rem;
+    background: #c7fb6d;
+    color: #10121a;
+    font-size: clamp(0.8rem, 4vw, 2rem);
+    font-weight: 850;
+    font-variant-numeric: tabular-nums;
+}
+
+.fusion-cell[data-value="0"] { background: #222837; }
+.fusion-cell[data-value="2"] { background: #35465b; color: #f6f7fa; }
+.fusion-cell[data-value="4"] { background: #45567b; color: #f6f7fa; }
+.fusion-cell[data-value="8"] { background: #9faeeb; }
+.fusion-cell[data-value="16"] { background: #b4a4ea; }
+.fusion-cell[data-value="32"] { background: #e9a4d4; }
+.fusion-cell[data-value="64"] { background: #f2af91; }
+.fusion-cell[data-value="128"] { background: #f2cb89; }
+.fusion-cell[data-value="256"] { background: #f4e193; }
+.fusion-cell[data-value="512"] { background: #dbe995; }
+.fusion-cell[data-value="1024"] { background: #b7ec9d; }
+.fusion-cell[data-value="2048"] { box-shadow: inset 0 0 0 3px #f6f7fa; }
+
+.fusion-status { min-height: 1.6em; }
+
+.fusion-controls {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.fusion-controls button {
+    border-radius: 0.55rem;
+    background: #354157;
+    color: #f6f7fa;
+    font-size: 1.35rem;
+}
+
+.fusion-controls button:disabled { opacity: 0.55; cursor: default; }

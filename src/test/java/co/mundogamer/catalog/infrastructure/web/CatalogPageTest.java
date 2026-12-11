@@ -75,10 +75,33 @@ class CatalogPageTest {
         mvc.perform(get("/juegos/2048"))
                 .andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
-                .andExpect(content().string(containsString("<h1>2048</h1>")))
+                .andExpect(content().string(containsString("DIVIS A — Fusión 2048")))
+                .andExpect(content().string(containsString("data-board")))
+                .andExpect(content().string(containsString("src=\"/js/fusion-2048.mjs\"")))
                 .andExpect(content().string(containsString("Descripción &lt;strong&gt;de prueba&lt;/strong&gt;.")))
                 .andExpect(content().string(containsString("Volver al catálogo")))
                 .andExpect(content().string(containsString("href=\"/\"")));
+    }
+
+    @Test
+    void keepsOtherGameDetailsFreeOfGameAssets() throws Exception {
+        var other = new Game("otro-juego", "Otro juego", "Otra descripción");
+        when(repository.findBySlug(other.slug())).thenReturn(Optional.of(other));
+
+        mvc.perform(get("/juegos/otro-juego"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("<h1>Otro juego</h1>")))
+                .andExpect(content().string(not(containsString("data-board"))))
+                .andExpect(content().string(not(containsString("fusion-2048.mjs"))));
+    }
+
+    @Test
+    void servesTheGameModuleWithJavaScriptMimeType() throws Exception {
+        mvc.perform(get("/js/fusion-2048.mjs"))
+                .andExpect(status().isOk())
+                .andExpect(result -> org.junit.jupiter.api.Assertions.assertTrue(
+                        List.of("text/javascript", "application/javascript").contains(result.getResponse().getContentType()),
+                        () -> "Tipo MIME: " + result.getResponse().getContentType()));
     }
 
     @Test

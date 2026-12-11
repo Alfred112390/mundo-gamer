@@ -15,6 +15,7 @@ public class SecurityConfiguration {
                 .requestMatchers(HttpMethod.GET, "/api/v1/health").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/games", "/api/v1/games/{slug}").permitAll()
                 .requestMatchers(HttpMethod.GET, "/", "/juegos", "/juegos/{slug}", "/css/catalog.css").permitAll()
+                .requestMatchers(HttpMethod.GET, "/js/fusion-2048.mjs").permitAll()
                 .anyRequest().denyAll())
                 .build();
     }

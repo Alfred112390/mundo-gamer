@@ -1,6 +1,12 @@
 # Traspaso
 
-La persistencia V1 del catálogo de lectura quedó verificada el 2026-12-07 con PostgreSQL 17.12. Maven Wrapper terminó con `BUILD SUCCESS` con los perfiles `postgresql,thymeleaf`: 28 pruebas aprobadas, 0 fallos, 0 errores y 0 omitidas. Git no detectó un repositorio en esta copia de trabajo, por lo que la rama y el último commit siguen sin verificar.
+## Estado al 2026-12-10
+
+DIVIS A — Fusión 2048 se integra en la ficha Thymeleaf existente `/juegos/2048` cuando el catálogo devuelve ese slug. El módulo JavaScript gestiona el tablero 4 × 4, los movimientos y fusiones, la puntuación, la victoria, la derrota y el reinicio. La partida se juega con flechas en el tablero enfocado, deslizamientos o botones. Las reglas se verificaron con Node y la integración con MockMvc. Chrome comprobó teclado y reinicio en escritorio y controles táctiles y ajuste del tablero con un móvil emulado. La [bitácora](DEVELOPMENT_LOG.md) detalla el alcance y los resultados.
+
+Maven Wrapper completó `-Ppostgresql,thymeleaf verify` con 36 pruebas aprobadas y 2 omitidas de PostgreSQL por ausencia de `MG_DB_URL`. Las 10 pruebas JavaScript pasaron. La ficha se usó como dato de prueba durante esta entrega. Sigue pendiente la carga de sus datos aprobados en una base autorizada y la comprobación del recorrido desde el catálogo en esa instancia. Los cambios están sin commit ni push sobre `main`, cuyo commit de partida es `2b521a8`.
+
+La persistencia V1 del catálogo de lectura quedó verificada históricamente el 2026-12-07 con PostgreSQL 17.12. Esa ejecución de Maven Wrapper registró 28 pruebas aprobadas, 0 fallos, 0 errores y 0 omitidas.
 
 ## Validación del JAR como proceso independiente
 
@@ -13,9 +19,9 @@ El 2026-12-07 se confirmó el arranque mediante `java -jar` fuera de Maven, con 
 
 El catálogo público estaba vacío en la instancia verificada. Queda por comprobar contra el JAR el HTTP 404 para un slug válido ausente y el HTTP 400 con `application/problem+json` para uno inválido. Ambos casos tienen cobertura automatizada.
 
-## Próximo incremento del catálogo
+## Publicación de la ficha
 
-Publicar la primera ficha de un juego propio o autorizado cuando exista una fuente aprobada con slug, título y descripción. Los requisitos y la hoja de ruta respaldan este incremento. El alcance previsto es una carga de datos controlada en la tabla existente con un rol autorizado para escritura. El rol de ejecución conserva el acceso de lectura. V1 y los GET actuales admiten los tres campos, por lo que se prevén cero archivos Java nuevos o modificados y cero cambios de esquema.
+Publicar la ficha de DIVIS A — Fusión 2048 con slug `2048` cuando se aprueben su título y descripción para el catálogo. La carga de datos se realiza en la tabla existente con un rol autorizado para escritura. El rol de ejecución conserva el acceso de lectura.
 
 Antes de la carga, verificar la autorización de publicación, la base de destino, los permisos de escritura y la disponibilidad del slug. Resolver cualquier colisión antes de publicar para evitar reemplazar otra ficha. Después, comprobar en el JAR conectado a PostgreSQL que el listado incluye la ficha y conserva el orden por slug y que el detalle devuelve HTTP 200 con los tres campos aprobados. Ejecutar Maven Wrapper con `-Ppostgresql,thymeleaf verify` y la configuración autorizada para incluir las dos pruebas PostgreSQL.
 

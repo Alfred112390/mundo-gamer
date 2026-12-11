@@ -64,3 +64,15 @@ Se incorporaron las vistas Thymeleaf de inicio, catálogo y ficha por slug, con 
 | JAR ejecutable con perfil Spring `dev` | Inicio y listado respondieron 200 con HTML en UTF-8. La ficha ausente y el slug inválido devolvieron 404 y 400 con HTML. El CSS respondió 200 con `text/css`. Salud y listado REST devolvieron 200, y el detalle REST conservó 400 con `application/problem+json` para slug inválido y 404 para slug ausente. |
 
 Las ocho pruebas web usaron el perfil Spring `test` y un catálogo simulado en memoria, incluida la ficha de 2048. Se omitieron las dos pruebas de `PostgresqlGameCatalogIntegrationTest` al retirar `MG_DB_URL` del proceso de Maven. La verificación se ejecutó sin conexión a PostgreSQL y sin escrituras en la base de desarrollo.
+
+## 2026-12-10 · DIVIS A — Fusión 2048
+
+La ficha Thymeleaf monta el juego únicamente para el slug `2048`. El módulo JavaScript nativo implementa tablero 4 × 4, generación de fichas, movimientos en cuatro direcciones, fusión única por ficha y turno, puntuación, pausa al llegar a 2048, opción de continuar, derrota y reinicio. La interfaz usa CSS propio y admite flechas con el tablero enfocado, deslizamientos y botones.
+
+| Verificación | Resultado |
+| --- | --- |
+| Maven Wrapper offline, caché escribible en `target/maven-verify-cache`, ambos perfiles y empaquetado estándar | `BUILD SUCCESS`. 36 aprobadas, 0 fallos, 0 errores y 2 omitidas de PostgreSQL por ausencia de `MG_DB_URL`. MockMvc comprobó el listado, las fichas, la carga condicional del juego y el tipo MIME del módulo. |
+| `node --test src/test/js/fusion-2048.test.mjs` | 10 aprobadas. Cubren las cuatro direcciones, fusiones, puntuación, generación, movimientos sin cambio, victoria, continuación, derrota y estado inicial de una nueva partida. |
+| Chrome headless con el fragmento de la ficha y el CSS y el módulo del proyecto | En escritorio a 1280 × 900 se comprobaron 16 celdas, movimiento por teclado, puntuación y reinicio. En móvil emulado a 390 × 844 se comprobaron ajuste horizontal, deslizamiento táctil y botones. El renderizado Thymeleaf se comprobó con MockMvc. |
+
+La publicación de la ficha en PostgreSQL y la comprobación en un móvil físico quedan pendientes. La verificación usó datos ficticios exclusivamente en pruebas.

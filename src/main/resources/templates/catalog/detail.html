@@ -3,16 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title th:text="|${game.title} · MUNDO GAMER|"></title>
+    <title th:text="${game.slug == '2048' ? 'DIVIS A — Fusión 2048 · MUNDO GAMER' : game.title + ' · MUNDO GAMER'}"></title>
     <link rel="stylesheet" th:href="@{/css/catalog.css}">
+    <script th:if="${game.slug == '2048'}" type="module" th:src="@{/js/fusion-2048.mjs}"></script>
 </head>
 <body>
 <header th:replace="~{fragments/navigation :: navigation('detail')}"></header>
 <main class="shell page">
     <a class="back-link" th:href="@{/juegos}"><span aria-hidden="true">←</span> Volver al catálogo</a>
-    <article class="panel detail">
-        <h1 th:text="${game.title}"></h1>
+    <article class="panel detail" th:classappend="${game.slug == '2048'} ? 'fusion' : ''">
+        <h1 th:if="${game.slug != '2048'}" th:text="${game.title}"></h1>
+        <h1 th:if="${game.slug == '2048'}" class="fusion-title"><span>DIVIS A</span> Fusión 2048</h1>
         <p th:text="${game.description}"></p>
+        <section th:if="${game.slug == '2048'}" data-fusion aria-label="Partida de Fusión 2048">
+            <noscript><p>Activa JavaScript para jugar.</p></noscript>
+            <div data-game-ui hidden>
+                <div class="fusion-toolbar">
+                    <div class="fusion-score">Puntuación <strong data-score>0</strong></div>
+                    <button class="button" type="button" data-restart>Nueva partida</button>
+                </div>
+                <p id="fusion-help">Une fichas iguales hasta llegar a 2048. Enfoca el tablero para usar las flechas, desliza sobre él o usa los botones.</p>
+                <div class="fusion-board" data-board role="group" aria-label="Tablero de 4 × 4"
+                     aria-describedby="fusion-help" tabindex="0"></div>
+                <p class="fusion-status" data-status role="status" aria-atomic="true"></p>
+                <button class="button" type="button" data-continue hidden>Seguir jugando</button>
+                <div class="fusion-controls" role="group" aria-label="Mover fichas">
+                    <button type="button" data-direction="left" aria-label="Izquierda">←</button>
+                    <button type="button" data-direction="up" aria-label="Arriba">↑</button>
+                    <button type="button" data-direction="down" aria-label="Abajo">↓</button>
+                    <button type="button" data-direction="right" aria-label="Derecha">→</button>
+                </div>
+            </div>
+        </section>
     </article>
 </main>
 </body>
